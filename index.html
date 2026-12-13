@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>CRM Handover | Relationship review</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="model.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header class="mast">
+    <div class="mast-inner">
+      <a class="brand" href="#top"><span class="mark" aria-hidden="true"><i></i><i></i></span> Handover</a>
+      <div class="workspace">CRM migration workspace</div>
+      <span class="sample"><span aria-hidden="true"></span> Fictional dataset</span>
+    </div>
+  </header>
+  <main id="top">
+    <nav class="crumb" aria-label="Breadcrumb">Workspace <span>/</span> Workshop network</nav>
+    <div class="intro"><div><h1>Relationship review</h1>
+      <p>Check where each company, contact, deal and note landed after the migration.</p></div>
+      <button class="outline" id="reset" type="button">Reset demo</button>
+    </div>
+    <section class="overview" aria-label="Migration overview">
+      <div class="map">
+        <div class="map-head"><div><span class="map-caption">Account map</span><h2 id="map-title"></h2></div>
+          <label class="map-select">Show company<select id="account"></select></label></div>
+        <div class="chain" id="chain"></div>
+        <div class="legend"><span><i class="good-dot"></i> Matched</span><span><i class="warn-dot"></i> Needs review</span></div>
+      </div>
+      <div class="summary"><h2>Record counts</h2><table><thead><tr><th>Record type</th><th>Source</th><th>Target</th></tr></thead>
+        <tbody id="counts"></tbody><tfoot id="totals"></tfoot></table>
+        <div class="summary-foot" id="count-note"></div></div>
+    </section>
+    <nav class="tabs" aria-label="Reconciliation views"><button type="button" id="review-tab" aria-pressed="true">Review queue <span id="issue-count"></span></button>
+      <button type="button" id="mapping-tab" aria-pressed="false">Record map</button></nav>
+    <div id="queue-view">
+      <section class="queue" aria-labelledby="queue-title"><div class="section-heading"><h2 id="queue-title">Resolve exceptions</h2><p>Compare the evidence before choosing a target record.</p></div>
+        <div id="issues"></div>
+      </section>
+    </div>
+    <section id="mapping-view" hidden aria-labelledby="mapping-title"><div class="section-heading"><h2 id="mapping-title">Source to target</h2><p>Select a record to inspect its relationship checks.</p></div><div id="records"></div></section>
+    <section class="handoff" aria-label="Verification and exports"><div><h2>Handover report</h2><p id="status" role="status" aria-live="polite"></p></div><div class="buttons">
+      <button type="button" class="primary" id="verify">Verify migration</button>
+      <button type="button" class="outline" id="csv" disabled>Mapping CSV</button>
+      <button type="button" class="outline" id="json" disabled>Report JSON</button></div></section>
+  </main>
+</body>
+</html>
