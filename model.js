@@ -68,6 +68,12 @@
     return { mapping, edges, counts, passed, unused: to.filter(item => !uniqueTargets.has(item.id)) };
   }
 
+  function recordMatched(result, entry) {
+    if (!entry.target) return false;
+    const id = entry.row.id;
+    return !result.edges.some(edge => !edge.ok && (edge.child === id || edge.oldParent === id));
+  }
+
   function exportFiles(result) {
     if (!result.passed) throw new Error("Verify every record and relationship before exporting.");
     const records = result.mapping.map(({ row, target }) => ({
@@ -84,7 +90,7 @@
     return { csv, report };
   }
 
-  const api = { types, source, destination, reconcile, exportFiles };
+  const api = { types, source, destination, reconcile, recordMatched, exportFiles };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else host.Handover = api;
 })(globalThis);

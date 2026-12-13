@@ -1,6 +1,6 @@
 "use strict";
 
-const { source, destination, types, reconcile, exportFiles } = window.Handover;
+const { source, destination, types, reconcile, recordMatched, exportFiles } = window.Handover;
 const el = id => document.getElementById(id);
 const plural = { Company:"Companies", Contact:"Contacts", Deal:"Deals", Note:"Notes" };
 const storeKey = "crm-handover-choices-v1";
@@ -37,12 +37,14 @@ function mapView(result) {
   el("chain").replaceChildren();
   for (const row of [company, contact, deal, note].filter(Boolean)) {
     const entry = result.mapping.find(item => item.row === row);
-    const broken = result.edges.some(edge => edge.child === row.id && !edge.ok);
+    const matched = recordMatched(result, entry);
     const tile = document.createElement("div");
-    tile.className = "node" + (!entry.target || broken ? " is-open" : "") + (row === note && !note.links.deal ? " detached" : "");
-    tile.innerHTML = '<div class="node-head"><i></i><b></b></div><strong></strong><small></small>';
+    tile.setAttribute("role", "listitem");
+    tile.className = "node" + (matched ? "" : " is-open") + (row === note && !note.links.deal ? " detached" : "");
+    tile.innerHTML = '<div class="node-head"><b></b></div><strong></strong><small></small><span class="node-status"></span>';
     tile.querySelector("b").textContent = row.type;
     tile.querySelector("strong").textContent = row.name;
+    tile.querySelector(".node-status").textContent = matched ? "Matched" : "Needs review";
     const parentHint = row === note && !note.links.deal ? " · contact note" : "";
     tile.querySelector("small").textContent = row.id + " / " + (entry.target?.id || "unmapped") + parentHint;
     el("chain").append(tile);
@@ -80,8 +82,7 @@ function buildIssue({ key, label, title, clue, options, resolved, incorrect }) {
 
 function issuesView(result) {
   const collision = result.mapping.find(entry => entry.candidates.length > 1);
-  const dependent = result.edges.filter(edge => edge.oldParent === collision.row.id);
-  const companyOK = Boolean(collision.target && dependent.every(edge => edge.ok));
+  const companyOK = recordMatched(result, collision);
   const orphan = result.edges.find(edge => edge.missing);
   const targetContact = destination.find(row => row.id === orphan.actual);
   const note = source.find(row => row.id === orphan.child);

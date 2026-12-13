@@ -1,6 +1,6 @@
 const test = require("node:test");
 const assert = require("node:assert/strict");
-const { source, destination, reconcile, exportFiles } = require("./model.js");
+const { source, destination, reconcile, recordMatched, exportFiles } = require("./model.js");
 const resolved = { "A-22": "AC-420", "N-35/contact": "PE-061" };
 
 test("equal source entity counts do not excuse broken relationships", () => {
@@ -29,4 +29,14 @@ test("verification checks contacts, deal ownership and notes and accounts for th
 test("missing records and two sources landing on one destination both fail", () => {
   assert.equal(reconcile(resolved,source,destination.filter(row => row.id !== "NT-741")).passed,false);
   assert.equal(reconcile(resolved,[...source,{...source[0],id:"A-99"}],destination).passed,false);
+});
+test("a company with conflicting dependent links stays under review until corrected", () => {
+  for (const [companyId, expected] of [[undefined, false], ["AC-427", false], ["AC-420", true]]) {
+    const result = reconcile({ ...resolved, "A-22": companyId });
+    for (const id of ["A-22", "C-22", "D-22"]) {
+      const entry = result.mapping.find(item => item.row.id === id);
+      assert.equal(recordMatched(result, entry), expected, id);
+    }
+    assert.equal(recordMatched(result, result.mapping.find(item => item.row.id === "N-22")), true);
+  }
 });

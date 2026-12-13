@@ -11,7 +11,7 @@ button:disabled{cursor:default;opacity:.45}
 [hidden]{display:none!important}
 .mast{background:#fff;border-bottom:1px solid var(--line)}
 .mast-inner,main{max-width:1440px;margin:auto;padding-left:clamp(20px,5.2vw,80px);padding-right:clamp(20px,5.2vw,80px)}
-.mast-inner,.intro,.map-head,.legend,.buttons,.handoff,.tabs,.section-heading,.issue-heading{display:flex;align-items:center}
+.mast-inner,.intro,.map-head,.buttons,.handoff,.tabs,.section-heading,.issue-heading{display:flex;align-items:center}
 .mast-inner{height:74px;gap:22px}
 .brand{display:flex;align-items:center;gap:10px;color:var(--ink);font-size:24px;font-weight:740;text-decoration:none;letter-spacing:-1.1px}
 .mark{position:relative;width:35px;height:32px;display:inline-block}
@@ -46,12 +46,11 @@ h1{font-size:clamp(35px,4.2vw,62px);font-weight:645;letter-spacing:-.06em;line-h
 .node.is-open{border-color:#dcaf6f;background:#454d4a}
 .node-head{display:flex;align-items:center;gap:6px;color:#d3e2e4;font-size:12px;font-weight:600}
 .node-head b{font-weight:600}
-.node-head i,.legend i{height:8px;width:8px;display:inline-block;background:var(--mint);border-radius:50%;flex:none}
-.node.is-open .node-head i,.legend .warn-dot{background:var(--amber)}
+.node-status{display:flex;align-items:center;gap:6px;margin-top:8px;color:var(--mint);font-size:12px;font-weight:600}
+.node-status:before{content:"";width:7px;height:7px;background:currentColor;border-radius:50%;flex:none}
+.node.is-open .node-status{color:var(--amber)}
 .node strong{display:block;font-size:clamp(14px,1.18vw,18px);line-height:1.2;margin:10px 0 8px}
 .node small{color:#c9dbdc;font-size:11px}
-.legend{gap:19px;font-size:12px;color:#d0dfe0}
-.legend span{display:flex;align-items:center;gap:6px}
 .summary{padding:21px 24px 16px;background:#fff;border:1px solid var(--line);border-radius:12px}
 .summary h2,.handoff h2{font-size:20px;letter-spacing:-.55px;font-weight:670}
 table{border-collapse:collapse;width:100%;font-size:14px;margin-top:11px}

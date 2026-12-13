@@ -4,6 +4,7 @@ import argparse
 import csv
 import io
 import json
+import re
 from pathlib import Path
 
 from playwright.sync_api import expect, sync_playwright
@@ -22,17 +23,26 @@ def check(browser, capture):
     page.get_by_role("button", name="Reset demo").click()
     page.get_by_role("heading", name="Relationship review").click()
     expect(page.get_by_text("11/12 records mapped · 9/12 relationships matched.")).to_be_visible()
+    nodes = page.locator("#chain .node")
+    status = nodes.locator(".node-status")
+    expect(status).to_have_text(["Needs review", "Needs review", "Needs review", "Matched"], timeout=1800)
+    for badge in status.all():
+        expect(badge).to_be_visible()
     if capture:
         page.screenshot(path=ROOT / "cover.png", animations="disabled")
     csv_button = page.get_by_role("button", name="Mapping CSV")
     verify = page.get_by_role("button", name="Verify migration")
     expect(csv_button).to_be_disabled()
     page.get_by_label("Target company").select_option("AC-427")
+    expect(status.nth(0)).to_have_text("Needs review")
+    expect(nodes.nth(0)).to_have_class(re.compile(r"\bis-open\b"))
     page.get_by_label("Target contact").select_option("PE-061")
     verify.click()
     expect(csv_button).to_be_disabled()
     expect(page.get_by_text("This choice conflicts with the target links.")).to_be_visible()
     page.get_by_label("Target company").select_option("AC-420")
+    expect(status).to_have_text(["Matched"] * 4)
+    expect(page.get_by_text("Duplicate company resolved", exact=True)).to_be_visible()
     expect(csv_button).to_be_disabled()
     verify.click()
     expect(csv_button).to_be_enabled()
